@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المستند الرسمي الشامل - تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-navy: #17324D;
+            --royal-gold: #000000;
+            --dark-gray: #3F464D;
+            --light-gray: #F8F9FA;
+            --paper-border: #D1D5DB;
+            --text-dark: #1B1B1B;
+            --accent-bg: #F8F6F0;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #EAEAEA;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        .heading-kufi {
+            font-family: 'Noto Kufi Arabic', sans-serif;
+        }
+
+        /* SCREEN STYLING: A4 Pages View */
+        .a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 18mm 16mm 18mm 16mm;
+            margin: 25px auto;
+            background: #FFFFFF;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            position: relative;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            page-break-after: always;
+            break-after: page;
+        }
+
+        /* Header and Footer on Pages */
+        .page-header {
+            border-bottom: 2px solid var(--primary-navy);
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 9.5pt;
+            color: var(--dark-gray);
+        }
+
+        .page-footer {
+            border-top: 1px solid var(--paper-border);
+            padding-top: 8px;
+            margin-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 8.5pt;
+            color: var(--dark-gray);
+        }
+
+        /* PRINT SPECIFIC STYLES */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 0;
+            }
+
+            body {
+                background: none !important;
+                padding: 0 !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .document-wrapper {
+                padding: 0 !important;
+            }
+
+            .a4-page {
+                width: 210mm !important;
+                height: 297mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 15mm 15mm 15mm 15mm !important;
+                page-break-after: always !important;
+                break-after: page !important;
+            }
+        }
+
+        .gold-divider {
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-navy), #000000, var(--primary-navy));
+        }
+
+        .table-official th {
+            background-color: var(--primary-navy);
+            color: white;
+            padding: 7px 10px;
+            font-size: 9pt;
+            text-align: right;
+        }
+
+        .table-official td {
+            padding: 6px 10px;
+            border-bottom: 1px solid #E5E7EB;
+            font-size: 8.5pt;
+        }
+
+        .box-note {
+            background-color: var(--accent-bg);
+            border-right: 4px solid #000000;
+            padding: 10px 14px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Screen Action Bar -->
+    <div class="no-print sticky top-0 z-50 bg-[#17324D] text-white shadow-lg py-3 px-6 flex justify-between items-center border-b-2 border-black">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-black rounded flex items-center justify-center font-bold text-white text-lg"></div>
+            <div>
+                <h1 class="heading-kufi text-sm font-bold">المستند الرسمي التفصيلي الشامل (A4 - 16 صفحة)</h1>
+                <p class="text-[10px] text-gray-300">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="text-xs text-gray-300 hidden md:inline">جاهز للطباعة المباشرة أو الحفظ كملف PDF رسمياً</span>
+            <button onclick="window.print()" class="bg-black hover:bg-gray-800 text-white font-bold py-2 px-6 rounded-lg shadow transition-all flex items-center gap-2 text-sm cursor-pointer">
+                طباعة المستند / حفظ كـ PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- DOCUMENT CONTAINER -->
+    <div class="document-wrapper py-6">
+
+        <!-- PAGE 1: COVER PAGE -->
+        <div class="a4-page">
+            <div>
+                <div class="flex justify-between items-start pb-6 border-b border-gray-200">
+                    <div class="text-right">
+                        <p class="text-xs font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</p>
+                        <p class="text-[10px] text-gray-500">ديوان محافظة بغداد</p>
+                    </div>
+                    <div class="w-20 h-20 rounded-2xl flex items-center justify-center text-white text-4xl font-bold border-2 border-transparent shadow-sm">
+                        <!-- Placeholder for Logo -->
+                    </div>
+                    <div class="text-left">
+                        <p class="text-xs font-bold text-[#17324D]">وثيقة رقم: SYS-BAGHDAD-REVENUE-2026</p>
+                        <p class="text-[10px] text-gray-500">التصنيف: وثيقة رسمية موسعة</p>
+                        <p class="text-[10px] text-gray-500">مستوى السرية: للاستخدام الرسمي</p>
+                    </div>
+                </div>
+
+                <div class="text-center my-16 space-y-6">
+                    <span class="bg-[#F8F6F0] text-black border border-black px-5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+                        وثيقة تعريفية وتحليلية شاملة لسير العمل
+                    </span>
+                    <h1 class="heading-kufi text-3xl md:text-4xl font-bold text-[#17324D] leading-tight px-6 pt-2">
+                        تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد
+                    </h1>
+                    <div class="gold-divider w-2/3 mx-auto my-6"></div>
+                    <p class="text-base text-gray-700 font-semibold max-w-xl mx-auto">
+                        دراسة أولية وتفصيلية متكاملة للآليات التشغيلية، والرقابة المالية، وحماية وصولات الجباية، والأرشفة الرقمية القومية
+                    </p>
+                    <p class="text-xs text-gray-500 max-w-lg mx-auto leading-relaxed pt-2">
+                        منصة مركزية رقمية موحدة لتنظيم معاملات دوائر محافظة بغداد، وحماية وصولات الجباية من التكرار والتزوير عبر البصمة الرقمية، وإدارة الإيرادات اللحظية، وإصدار الوثائق الرسمية بالترميز المشفر.
+                    </p>
+                </div>
+
+                <div class="border border-[#17324D]/20 bg-[#F8F9FA] rounded-xl p-6 mt-12 space-y-3">
+                    <div class="flex justify-between text-xs border-b border-gray-200 pb-2">
+                        <span class="text-gray-500">الجهة الاستشارية والمنفذة:</span>
+                        <span class="font-bold text-[#17324D]">فريق التحول الرقمي والاستشارات البرمجية المركزية</span>
+                    </div>
+                    <div class="flex justify-between text-xs border-b border-gray-200 pb-2">
+                        <span class="text-gray-500">الجهة المستفيدة:</span>
+                        <span class="font-bold text-[#17324D]">ديوان محافظة بغداد والدوائر والمديريات التابعة لها</span>
+                    </div>
+                    <div class="flex justify-between text-xs border-b border-gray-200 pb-2">
+                        <span class="text-gray-500">تاريخ الإصدار المعتمد:</span>
+                        <span class="font-bold text-[#17324D]">25 تموز / يوليو 2026</span>
+                    </div>
+                    <div class="flex justify-between text-xs border-b border-gray-200 pb-2">
+                        <span class="text-gray-500">رقم النسخة:</span>
+                        <span class="font-bold text-[#17324D]">Version 1.0 (Detailed Comprehensive Master Draft)</span>
+                    </div>
+                    <div class="flex justify-between text-xs">
+                        <span class="text-gray-500">حالة الوثيقة:</span>
+                        <span class="font-bold text-black">مسودة تفصيلية شاملة للمراجعة والاعتماد النهائي</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 1 من 16</span>
+            </div>
+        </div>
+
+        <!-- PAGE 2: DOCUMENT DETAILS & TOC -->
+        <div class="a4-page">
+            <div>
+                <div class="page-header">
+                    <span class="font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</span>
+                    <span>بيانات الوثيقة وفهرس المحتويات</span>
+                </div>
+
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-3 border-r-4 border-black pr-3">
+                    جدول البيانات الرسمية والسرية
+                </h2>
+
+                <table class="w-full table-official mb-4 rounded-lg overflow-hidden border border-gray-200">
+                    <thead>
+                        <tr>
+                            <th class="w-1/3">البيان الرسمي</th>
+                            <th>التفاصيل المعتمدة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold">اسم المشروع</td>
+                            <td>تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">نوع الوثيقة</td>
+                            <td>وثيقة تعريفية وتحليل أولي تفصيلي لسير العمل (Comprehensive Concept & Workflow Document)</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">الجهة المستفيدة</td>
+                            <td>ديوان محافظة بغداد، والمديريات الخدمية، والدوائر الفرعية التابعة لها</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">رقم الإصدار</td>
+                            <td>1.0 (Master Release)</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">تاريخ الإصدار المعتمد</td>
+                            <td>25 تموز / يوليو 2026</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">درجة السرية</td>
+                            <td>للاستخدام الرسمي والتنفيذي فقط (Restricted Official Use)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="box-note mb-6 text-xs text-gray-700 leading-relaxed">
+                    <strong class="text-[#17324D] block mb-1">تنبيه هام وتحفظ قانوني:</strong>
+                    تم إعداد هذه الوثيقة لشرح الرؤية العامة للنظام ومسارات العمل المقترحة، وآليات حماية المال العام، ونظام البصمة الرقمية للوصولات. لا تعد هذه الوثيقة بديلاً عن وثيقة المتطلبات البرمجية التفصيلية (SRS) والمواصفات الفنية النهائية (Technical Specifications) التي يتم إعدادها واعتمادها بعد الموافقات الأولية.
+                </div>
+
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-3 border-r-4 border-black pr-3">
+                    فهرس محتويات الوثيقة الشاملة (29 قطاعاً)
+                </h2>
+
+                <div class="grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs text-gray-700">
+                    <div class="flex justify-between border-b border-dashed py-1"><span>1. الملخص التنفيذي</span><span class="font-mono text-gray-400">ص 3</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>2. مقدمة المشروع وطبيعته</span><span class="font-mono text-gray-400">ص 3</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>3. طبيعة النظام ومبادئ العمل</span><span class="font-mono text-gray-400">ص 3</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>4. الأهداف الاستراتيجية</span><span class="font-mono text-gray-400">ص 4</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>5. نطاق عمل المرحلة الأولى</span><span class="font-mono text-gray-400">ص 4</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>6. أنواع التطبيقات للبوابات الـ10</span><span class="font-mono text-gray-400">ص 5</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>7. الهيكل العام للنظام والارتباط</span><span class="font-mono text-gray-400">ص 6</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>8. المستخدمون والصلاحيات</span><span class="font-mono text-gray-400">ص 6</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>9. دليل الخدمات المركزي</span><span class="font-mono text-gray-400">ص 7</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>10. رحلة المواطن داخل الدائرة</span><span class="font-mono text-gray-400">ص 7</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>11. رحلة الموظف التنفيذية</span><span class="font-mono text-gray-400">ص 8</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>12. سلسلة انتقال المعاملة</span><span class="font-mono text-gray-400">ص 8</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>13. وصف شاشات ونوافذ النظام</span><span class="font-mono text-gray-400">ص 9-10</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>14. حماية وصولات الجباية والبصمة</span><span class="font-mono text-gray-400">ص 11</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>15. الأرشفة وإصدار الوثائق</span><span class="font-mono text-gray-400">ص 12</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>16. إدارة الإيرادات واللوحة المركزية</span><span class="font-mono text-gray-400">ص 13</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>17. التقارير والإشعارات والأمن</span><span class="font-mono text-gray-400">ص 14</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>18. النسخ والبنية والتطوير المستقبلي</span><span class="font-mono text-gray-400">ص 15</span></div>
+                    <div class="flex justify-between border-b border-dashed py-1"><span>19. النتائج والتحليل والخاتمة</span><span class="font-mono text-gray-400">ص 16</span></div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 2 من 16</span>
+            </div>
+        </div>
+
+        <!-- PAGE 3: EXECUTIVE SUMMARY & SYSTEM NATURE -->
+        <div class="a4-page">
+            <div>
+                <div class="page-header">
+                    <span class="font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</span>
+                    <span>الملخص والمدخل التشغيلي</span>
+                </div>
+
+                <!-- Section 1 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    1. الملخص التنفيذي
+                </h2>
+                <p class="text-xs leading-relaxed text-gray-700 mb-3 text-justify">
+                    يهدف مشروع **«تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد»** إلى بناء بيئة برمجية داخلية موحدة تربط دوائر المحافظة كافة بالإدارة المركزية. تسمح المنصة بتسجيل معاملات المواطنين، ومسح المستمسكات والوثائق ضوئياً، وحماية وصولات دفع الجباية من إعادة الاستخدام عبر البصمة الرقمية المشفرة، وتدقيق الإجراءات المالية والإدارية، وإصدار الوثائق المعتمدة بترميز رقمي مشفر (QR Code)، وأرشفة الملفات إلكترونياً مع توفير تقارير مالية وإدارية لحظية لصناع القرار.
+                </p>
+                <p class="text-xs leading-relaxed text-gray-700 mb-4 text-justify">
+                    يعتمد النظام في مرحلته الأساسية على الحضور الشخصي للمواطن إلى مقر الدائرة، حيث يتولى الموظف تنفيذ كافة خطوات التسجيل والرفع والتدقيق. هذا النموذج التشغيلي يضمن أقصى درجات الدقة وحماية المال العام دون تحميل المواطن عناء التعامل مع التكنولوجيا أو إنشاء حسابات رقمية في المرحلة الأولى.
+                </p>
+
+                <!-- Section 2 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    2. مقدمة المشروع وطبيعته
+                </h2>
+                <p class="text-xs leading-relaxed text-gray-700 mb-4 text-justify">
+                    تعاني الإجراءات الورقية التقليدية من بطء التنفيذ، وصعوبة المتابعة اللحظية، واحتمالية فقدان أو تلف المستندات الأصلية، والتلاعب أو التكرار في استخدام وصولات دفع الرسوم والجباية. معالجة هذه التحديات الجوهرية تتطلب نظاماً مركزياً يتيح لكل دائرة إدارة معاملاتها بحرية وسلاسة مع إخضاع كافة الحركات المالية والإدارية لرقابة الإدارة المركزية في المحافظة.
+                </p>
+
+                <!-- Section 3 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    3. طبيعة النظام ومبادئ العمل الأساسية
+                </h2>
+                <div class="bg-gray-50 border border-gray-200 rounded-lg p-3 mb-4">
+                    <ul class="grid grid-cols-2 gap-2 text-[11px] text-gray-700">
+                        <li>• <strong>نظام داخلي موحد:</strong> يعمل عبر شبكة حكومية آمنة مخصصة.</li>
+                        <li>• <strong>الارتباط بالأجهزة:</strong> اتصال مباشر مع أجهزة الماسح الضوئي (السكانر) والطابعات.</li>
+                        <li>• <strong>خدمة الشباك المباشر:</strong> الموظف هو المحرك الأساسي لإدخال البيانات.</li>
+                        <li>• <strong>استقلالية الدوائر:</strong> تعزيز صلاحيات الدائرة مع رقابة مركزية شاملة.</li>
+                    </ul>
+                </div>
+
+                <!-- Expanded Workflow Box Diagram -->
+                <div class="border-2 border-[#17324D]/30 bg-[#F8F6F0] rounded-xl p-4 mt-2">
+                    <div class="flex items-center justify-between border-b border-black/30 pb-2 mb-3">
+                        <h4 class="font-bold text-xs text-[#17324D] heading-kufi">مخطط تدفق سير عمل الخدمة المباشرة في الشباك (Detailed Window Workflow)</h4>
+                        <span class="text-[9px] bg-[#17324D] text-white px-2 py-0.5 rounded-full font-mono">8 مراحل تشغيلية</span>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-2 text-[10px]">
+                        <div class="bg-white p-2.5 rounded-lg border border-gray-200 text-center shadow-sm relative flex flex-col justify-between">
+                            <span class="w-5 h-5 bg-[#17324D] text-white rounded-full text-[9px] font-bold flex items-center justify-center mx-auto mb-1">1</span>
+                            <strong class="text-[#17324D] block text-[10.5px]">حضور المواطن</strong>
+                            <p class="text-[9.5px] text-gray-500 mt-1">المراجعة الشخصية لشباك الخدمة بالدائرة</p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-gray-200 text-center shadow-sm relative flex flex-col justify-between">
+                            <span class="w-5 h-5 bg-[#17324D] text-white rounded-full text-[9px] font-bold flex items-center justify-center mx-auto mb-1">2</span>
+                            <strong class="text-[#17324D] block text-[10.5px]">تحديد الطلب</strong>
+                            <p class="text-[9.5px] text-gray-500 mt-1">استماع الموظف واختيار الخدمة من الدليل</p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-gray-200 text-center shadow-sm relative flex flex-col justify-between">
+                            <span class="w-5 h-5 bg-[#17324D] text-white rounded-full text-[9px] font-bold flex items-center justify-center mx-auto mb-1">3</span>
+                            <strong class="text-[#17324D] block text-[10.5px]">إدخال البيانات</strong>
+                            <p class="text-[9.5px] text-gray-500 mt-1">تعبئة البيانات الشخصية في المنصة</p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-gray-200 text-center shadow-sm relative flex flex-col justify-between">
+                            <span class="w-5 h-5 bg-[#17324D] text-white rounded-full text-[9px] font-bold flex items-center justify-center mx-auto mb-1">4</span>
+                            <strong class="text-[#17324D] block text-[10.5px]">مسح الوثائق والوصل</strong>
+                            <p class="text-[9.5px] text-gray-500 mt-1">تشغيل الماسح الضوئي المباشر لرفع المرفقات</p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-[#000000] bg-gray-50 text-center shadow-sm relative flex flex-col justify-between">
+                            <span class="w-5 h-5 bg-black text-white rounded-full text-[9px] font-bold flex items-center justify-center mx-auto mb-1">5</span>
+                            <strong class="text-[#17324D] block text-[10.5px]">التحقق الآلي للبصمة</strong>
+                            <p class="text-[9.5px] text-gray-600 mt-1">فحص التكرار ومطابقة المبلغ تلقائياً</p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-gray-200 text-center shadow-sm relative flex flex-col justify-between">
+                            <span class="w-5 h-5 bg-[#17324D] text-white rounded-full text-[9px] font-bold flex items-center justify-center mx-auto mb-1">6</span>
+                            <strong class="text-[#17324D] block text-[10.5px]">التدقيق والتنفيذ</strong>
+                            <p class="text-[9.5px] text-gray-500 mt-1">معالجة طلب الخدمة فنياً ومالياً</p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-gray-200 text-center shadow-sm relative flex flex-col justify-between">
+                            <span class="w-5 h-5 bg-[#17324D] text-white rounded-full text-[9px] font-bold flex items-center justify-center mx-auto mb-1">7</span>
+                            <strong class="text-[#17324D] block text-[10.5px]">إصدار الوثيقة</strong>
+                            <p class="text-[9.5px] text-gray-500 mt-1">طباعة الوثيقة وتأمينها برمز QR</p>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-emerald-300 bg-emerald-50/30 text-center shadow-sm relative flex flex-col justify-between">
+                            <span class="w-5 h-5 bg-emerald-700 text-white rounded-full text-[9px] font-bold flex items-center justify-center mx-auto mb-1">8</span>
+                            <strong class="text-emerald-900 block text-[10.5px]">الأرشفة وتثبيت الإيراد</strong>
+                            <p class="text-[9.5px] text-emerald-700 mt-1">الحفظ التلقائي وتأكيد الحركة بالتقارير</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 pt-2 border-t border-gray-200 flex justify-between items-center text-[9.5px] text-gray-600">
+                        <span><strong>ملاحظة عملية:</strong> تضمن هذه الدورة حماية المال العام وتقليل زمن الانتظار دون حاجة المواطن للتعامل مع البرامج الإلكترونية.</span>
+                        <span class="font-bold text-[#17324D]">زمن الإنجاز التقريبي: 3 - 5 دقائق</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 3 من 16</span>
+            </div>
+        </div>
+
+        <!-- PAGE 4: STRATEGIC GOALS & SCOPE -->
+        <div class="a4-page">
+            <div>
+                <div class="page-header">
+                    <span class="font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</span>
+                    <span>الأهداف ونطاق العمل التفصيلي</span>
+                </div>
+
+                <!-- Section 4 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-3 border-r-4 border-black pr-3">
+                    4. الأهداف الاستراتيجية للمشروع (16 هدفاً)
+                </h2>
+
+                <div class="grid grid-cols-2 gap-2.5 text-xs text-gray-700 mb-6">
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">1. توحيد المعاملات</strong>
+                        ربط جميع الدوائر بقاعدة بيانات مركزية واحدة.
+                    </div>
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">2. التحول الرقمي للأرشيف</strong>
+                        تحويل الأوراق ومعاملاتها إلى أصل رقمي محمي.
+                    </div>
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">3. تسريع الإنجاز</strong>
+                        تقليل وقت الانتظار والتنقل بين الأقسام.
+                    </div>
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">4. حماية المستمسكات</strong>
+                        القضاء على احتمالية ضياع الوثائق الرسمية.
+                    </div>
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">5. حماية الجباية</strong>
+                        منع إعادة استخدام وصولات الدفع نهائياً.
+                    </div>
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">6. مطابقة المبالغ</strong>
+                        التأكد من دفع القيمة الكاملة لسعر الخدمة.
+                    </div>
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">7. شفافية الإيرادات</strong>
+                        حساب الإيرادات اليومية والشهرية فورياً.
+                    </div>
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">8. تحديد المسؤولية</strong>
+                        معرفة الموظف المنجز لكل خطوة بدقة.
+                    </div>
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">9. سرعة البحث</strong>
+                        الوصول اللحظي لأرشيف المعاملات القديمة.
+                    </div>
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">10. نماذج موحدة</strong>
+                        إصدار وثائق رسمية مؤمنة بـ QR Code.
+                    </div>
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">11. الرقابة المركزية</strong>
+                        متابعة أداء الدوائر من لوحة القيادة.
+                    </div>
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">12. أمن البيانات</strong>
+                        تشفير المستندات الحساسة وحمايتها.
+                    </div>
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">13. سجل الحركات</strong>
+                        تدقيق كافة العمليات بسجل غير قابل للتعديل.
+                    </div>
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">14. التقارير الفورية</strong>
+                        تصدير التقارير بصيغ PDF و Excel.
+                    </div>
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">15. القابلية للتوسع</strong>
+                        إضافة دوائر وخدمات جديدة بسهولة.
+                    </div>
+                    <div class="p-2.5 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">16. الجاهزية للمستقبل</strong>
+                        التأسيس لإطلاق بوابة المواطن الإلكترونية.
+                    </div>
+                </div>
+
+                <!-- Section 5 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-3 border-r-4 border-black pr-3">
+                    5. نطاق العمل الشامل (المرحلة الأولى)
+                </h2>
+                <div class="border border-emerald-200 bg-emerald-50/50 p-4 rounded-lg text-xs">
+                    <h3 class="font-bold text-emerald-800 text-sm mb-3">تفاصيل نطاق العمل المعتمد للمرحلة الأولى:</h3>
+                    <ul class="grid grid-cols-2 gap-2 text-gray-700 text-[11px] leading-relaxed">
+                        <li class="p-2 bg-white rounded border border-emerald-100">• تشغيل النظام وتفعيله داخل كافة الدوائر والمراكز الحكومية التابعة للمحافظة.</li>
+                        <li class="p-2 bg-white rounded border border-emerald-100">• التسجيل وإدخال البيانات المباشر للمواطنين عبر موظفي الشباك والاستقبال.</li>
+                        <li class="p-2 bg-white rounded border border-emerald-100">• مسح المستمسكات الشخصية والوثائق ووصلات الدفع بواسطة أجهزة الماسح الضوئي المباشرة.</li>
+                        <li class="p-2 bg-white rounded border border-emerald-100">• الفحص الآلي للبصمة الرقمية للوصل ومطابقة المبالغ مع دليل الخدمات المعتمد.</li>
+                        <li class="p-2 bg-white rounded border border-emerald-100">• تدقيق الملفات وإحالتها بين الأقسام فئوياً حسب مسار العمل المحدد لكل خدمة.</li>
+                        <li class="p-2 bg-white rounded border border-emerald-100">• إصدار الوثائق الرسمية والمستندات النهائية بترميز QR فريد ومؤمن من التزوير.</li>
+                        <li class="p-2 bg-white rounded border border-emerald-100">• الأرشفة الرقمية القومية وتوفير التقارير المالية والإدارية واللوحة المركزية.</li>
+                        <li class="p-2 bg-white rounded border border-emerald-100">• إدارة الموارد البشرية وتحديد الصلاحيات وسجل الحركات غير القابل للتعديل.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 4 من 16</span>
+            </div>
+        </div>
+
+        <!-- PAGE 5: SUB-APPLICATIONS BREAKDOWN -->
+        <div class="a4-page">
+            <div>
+                <div class="page-header">
+                    <span class="font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</span>
+                    <span>أنواع التطبيقات والبوابات التابعة (10 بوابات)</span>
+                </div>
+
+                <!-- Section 6 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-3 border-r-4 border-black pr-3">
+                    6. تفاصيل المنصات والتطبيقات العشرة التابعة للنظام
+                </h2>
+
+                <div class="space-y-2.5 text-xs">
+                    <div class="p-2 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">6.1 النظام المركزي الرئيسي (Core System):</strong>
+                        تطبيق الويب الرئيسي الذي يربط كافة الدوائر بالإدارة المركزية، يدير المعاملات، الخدمات، الأسعار، الصلاحيات، الإيرادات، وسجل الحركات، ويعمل دون حاجة لتثبيت برامج معقدة.
+                    </div>
+                    <div class="p-2 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">6.2 بوابة موظف الاستقبال (Reception Portal):</strong>
+                        مخصصة لتسجيل البيانات الأساسية للمواطن، اختيار نوع الخدمة من الدليل، عرض أسعارها، تشغيل الماسح الضوئي المباشر لرفع المستمسكات ووصل الدفع.
+                    </div>
+                    <div class="p-2 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">6.3 بوابة الموظف المختص (Specialist Portal):</strong>
+                        بيئة معالجة الطلبات محلياً، متابعة المعاملات قيد الإنجاز، إضافة الملاحظات الفنية، مطابقة الشروط، وإعداد مسودة الوثيقة النهائية.
+                    </div>
+                    <div class="p-2 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">6.4 بوابة موظف المالية (Finance Portal):</strong>
+                        تستعرض وصولات دفع الجباية المرفوعة، نتائج فحص البصمة الرقمية والتكرار، مطابقة المبالغ، والقرار النهائي بالاعتماد أو الرفض المالي.
+                    </div>
+                    <div class="p-2 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">6.5 بوابة مدير الدائرة (Department Manager Portal):</strong>
+                        تعرض إحصائيات المعاملات والإيرادات والوثائق الصادرة الخاصة بالدائرة فقط دون صلاحية الاطلاع على الدوائر الأخرى.
+                    </div>
+                    <div class="p-2 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">6.6 لوحة الإدارة المركزية (Central Dashboard):</strong>
+                        أعلى مستوى إداري لمراقبة إيرادات ومعاملات جميع الدوائر لحظياً، إدارة دليل الخدمات، الصلاحيات، وسجل الحركات، والنسخ الاحتياطي.
+                    </div>
+                    <div class="p-2 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">6.7 نظام الموارد البشرية المركزي (HR Management):</strong>
+                        إدارة حسابات الكادر الوظيفي، تحديد الهيكل الإداري (قسم/شعبة)، توزيع الصلاحيات، وإيقاف الحسابات عند النقل دون استخدامه لتقييم الأداء.
+                    </div>
+                    <div class="p-2 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">6.8 نظام الأرشفة الإلكترونية (Digital Archive):</strong>
+                        مستودع رقمي يحفظ الاستمارات، المرفقات، الوصولات، وسجل الانتقال والوثائق الصادرة ببيئة مشفرة وغير قابلة للتعديل.
+                    </div>
+                    <div class="p-2 border border-gray-200 rounded bg-white">
+                        <strong class="text-[#17324D] block mb-0.5">6.9 أداة ربط الماسح الضوئي والطابعة الوسيطة (Scanner Bridge Agent):</strong>
+                        تطبيق خلفي خفيف يربط متصفح الموظف بأجهزة الماسح الضوئي والطابعات لمعالجة الصور (قص الحواف، تحسين الإضاءة) فورياً.
+                    </div>
+                    <div class="p-2 border border-gray-200 rounded bg-white opacity-75 border-dashed">
+                        <strong class="text-[#17324D] block mb-0.5">6.10 بوابة المواطن المستقبلية (Future Citizen Portal):</strong>
+                        توسع مستقبلي اختياري يسمح للمواطنين بتقديم الطلبات ومتابعة الحالة من المنزل عبر تطبيق هاتف، والبنية مصممة لدعمها دون تعديل كلي.
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 5 من 16</span>
+            </div>
+        </div>
+
+        <!-- PAGE 6: HIERARCHY & USER ROLES -->
+        <div class="a4-page">
+            <div>
+                <div class="page-header">
+                    <span class="font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</span>
+                    <span>الهيكل العام والصلاحيات الإدارية</span>
+                </div>
+
+                <!-- Section 7 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    7. الهيكل العام للنظام والارتباط الإداري
+                </h2>
+                <div class="border border-gray-300 rounded-lg p-3 bg-gray-50 mb-4 text-center">
+                    <p class="text-xs text-gray-700 leading-relaxed">
+                        تتوزع الصلاحيات هرمياً بدءاً من <strong>الإدارة المركزية</strong> التي تشرف على <strong>إدارة الدوائر، الإيرادات، والموارد البشرية</strong>، وتستقل كل دائرة (دائرة أ، دائرة ب، دائرة ج) بإدارة معاملاتها ووصولاتها ووثائقها وأرشيفها الخاص دون تداخل مع الدوائر الأخرى.
+                    </p>
+                </div>
+
+                <!-- Section 8 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-3 border-r-4 border-black pr-3">
+                    8. المستخدمون وصلاحيات الوصول المعتمدة
+                </h2>
+
+                <table class="w-full table-official mb-4 rounded-lg overflow-hidden border">
+                    <thead>
+                        <tr>
+                            <th class="w-1/4">فئة المستخدم</th>
+                            <th class="w-1/3">نطاق الوصول والصلاحيات</th>
+                            <th>المهام التنفيذية الموكلة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold">المواطن</td>
+                            <td>شباك الاستقبال المباشر</td>
+                            <td>تقديم البيانات الشفهية، المستمسكات الأصلية، ووصل الجباية للموظف.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">موظف الاستقبال</td>
+                            <td>بوابة الاستقبال فقط</td>
+                            <td>إدخال بيانات المواطن، اختيار الخدمة، مسح المستمسكات ووصل الدفع بالماسح الضوئي.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">تدقيق المستمسكات</td>
+                            <td>بوابة التدقيق الدائري</td>
+                            <td>مراجعة وضوح المرفقات، اعتماد المستندات أو تحديد النواقص وإعادتها.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">موظف المالية</td>
+                            <td>بوابة المالية والتدقيق</td>
+                            <td>فحص البصمة الرقمية للوصل، مطابقة المبلغ بالسعر، الاعتماد أو الرفض المالي.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">الموظف المختص</td>
+                            <td>بوابة التنفيذ الفني</td>
+                            <td>إجراءات الخدمة الفنية، تسجيل الملاحظات، وإعداد مسودة الوثيقة الرسمية.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">موظف الأرشيف</td>
+                            <td>بوابة الأرشيف الدائري</td>
+                            <td>فحص مكتملات الملف، تصنيف المستندات، وحفظ الملف في الأرشيف المشفر.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">مدير الدائرة</td>
+                            <td>بوابة مدير الدائرة</td>
+                            <td>متابعة سير العمل والإيرادات للخدمات التابعة لدائرته حصراً.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">الإدارة المركزية</td>
+                            <td>لوحة التحكم الكاملة</td>
+                            <td>إدارة الدوائر، الخدمات، الأسعار، الصلاحيات، الإيرادات المجمعة، وسجل الحركات.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 6 من 16</span>
+            </div>
+        </div>
+
+        <!-- PAGE 7: SERVICES CATALOG & CITIZEN JOURNEY -->
+        <div class="a4-page">
+            <div>
+                <div class="page-header">
+                    <span class="font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</span>
+                    <span>دليل الخدمات ورعاية المواطن</span>
+                </div>
+
+                <!-- Section 9 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-3 border-r-4 border-black pr-3">
+                    9. دليل الخدمات المركزي (Services Catalog)
+                </h2>
+                <p class="text-xs text-gray-700 leading-relaxed mb-3 text-justify">
+                    يحوي النظام دليلاً مرجعياً لكافة الخدمات الحكومية المقدمة في الدوائر، وعند اختيار الخدمة يعرض النظام تلقائياً السعر المحدد والمستمسكات المطلوبة ومسار العمل المعتمد:
+                </p>
+
+                <div class="grid grid-cols-3 gap-2 text-[11px] text-gray-700 mb-4">
+                    <div class="p-2 border rounded bg-white"><strong>• اسم ورمز الخدمة:</strong> معرّف فريد.</div>
+                    <div class="p-2 border rounded bg-white"><strong>• الدائرة والقسم:</strong> الجهة المسؤولة.</div>
+                    <div class="p-2 border rounded bg-white"><strong>• السعر المعتمد:</strong> التكلفة المالية.</div>
+                    <div class="p-2 border rounded bg-white"><strong>• المستمسكات:</strong> قائمة المرفقات.</div>
+                    <div class="p-2 border rounded bg-white"><strong>• مدة الإنجاز:</strong> الزمن المتوقع.</div>
+                    <div class="p-2 border rounded bg-white"><strong>• نموذج الوثيقة:</strong> قالب الصدور.</div>
+                </div>
+
+                <!-- Section 10 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-3 border-r-4 border-black pr-3">
+                    10. رحلة المواطن التفصيلية داخل الدائرة (7 مراحل)
+                </h2>
+
+                <div class="space-y-2 text-xs">
+                    <div class="flex items-start gap-2.5 p-2 bg-gray-50 border rounded">
+                        <span class="bg-[#17324D] text-white px-2 py-0.5 rounded font-bold text-[10px]">1</span>
+                        <div>
+                            <strong class="text-[#17324D]">الاستقبال الأولي:</strong>
+                            <p class="text-[11px] text-gray-600">يتوجه المواطن للشباك، يحدد الموظف نوع الخدمة من الدليل والرسوم والمستمسكات المطلوبة.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2.5 p-2 bg-gray-50 border rounded">
+                        <span class="bg-[#17324D] text-white px-2 py-0.5 rounded font-bold text-[10px]">2</span>
+                        <div>
+                            <strong class="text-[#17324D]">تسليم المستمسكات:</strong>
+                            <p class="text-[11px] text-gray-600">يسلم الوثائق الأصلية للموظف ليقوم بمسحها ضوئياً عبر أداة ربط الماسح الضوئي المباشرة.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2.5 p-2 bg-gray-50 border rounded">
+                        <span class="bg-[#17324D] text-white px-2 py-0.5 rounded font-bold text-[10px]">3</span>
+                        <div>
+                            <strong class="text-[#17324D]">تسديد الرسوم والجباية:</strong>
+                            <p class="text-[11px] text-gray-600">يدفع الرسوم في صندوق الجباية المعتمد ويسلم وصل الدفع للموظف لرفعه فحصياً للنظام.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2.5 p-2 bg-gray-50 border rounded">
+                        <span class="bg-[#17324D] text-white px-2 py-0.5 rounded font-bold text-[10px]">4</span>
+                        <div>
+                            <strong class="text-[#17324D]">تسجيل المعاملة:</strong>
+                            <p class="text-[11px] text-gray-600">تأكيد البيانات المكتوبة ومراجعتها مع المواطن قبل إرسال الطلب للسيرفر المركزي.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2.5 p-2 bg-gray-50 border rounded">
+                        <span class="bg-[#17324D] text-white px-2 py-0.5 rounded font-bold text-[10px]">5</span>
+                        <div>
+                            <strong class="text-[#17324D]">استلام رقم المراجعة:</strong>
+                            <p class="text-[11px] text-gray-600">منح المواطن ورقة مراجعة رسمية تحتوي على رقم المعاملة ورمز QR للتتبع.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2.5 p-2 bg-gray-50 border rounded">
+                        <span class="bg-[#17324D] text-white px-2 py-0.5 rounded font-bold text-[10px]">6</span>
+                        <div>
+                            <strong class="text-[#17324D]">معالجة النواقص (عند الحاجة):</strong>
+                            <p class="text-[11px] text-gray-600">إشعار المواطن هاتفياً أو عند المراجعة بإحضار المرفق الناقص في حال استدعاء الموقف.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2.5 p-2 bg-gray-50 border rounded">
+                        <span class="bg-[#17324D] text-white px-2 py-0.5 rounded font-bold text-[10px]">7</span>
+                        <div>
+                            <strong class="text-[#17324D]">استلام الوثيقة النهائية:</strong>
+                            <p class="text-[11px] text-gray-600">مراجعة الشباك لاستلام الوثيقة المعتمدة والمختومة برمز الصدور الرقمي.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 7 من 16</span>
+            </div>
+        </div>
+
+        <!-- PAGE 8: EMPLOYEE JOURNEY & WORKFLOW PIPELINE -->
+        <div class="a4-page">
+            <div>
+                <div class="page-header">
+                    <span class="font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</span>
+                    <span>رحلة الموظف وسلسلة الانتقال الإداري</span>
+                </div>
+
+                <!-- Section 11 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    11. رحلة الموظف التنفيذية (7 خطوات)
+                </h2>
+                <div class="grid grid-cols-2 gap-2 text-[11px] text-gray-700 mb-4">
+                    <div class="p-2 border rounded bg-white"><strong>1. الدخول الآمن:</strong> إدخال اسم المستخدم وكلمة المرور والمصادقة.</div>
+                    <div class="p-2 border rounded bg-white"><strong>2. تسجيل المعاملة:</strong> اختيار الخدمة وإدخال بيانات المواطن والوصل.</div>
+                    <div class="p-2 border rounded bg-white"><strong>3. تدقيق الوثائق:</strong> مراجعة وضوح الصور المرفوعة ومطابقتها.</div>
+                    <div class="p-2 border rounded bg-white"><strong>4. التدقيق المالي:</strong> فحص بصمة الوصل ومطابقة السعر المعتمد.</div>
+                    <div class="p-2 border rounded bg-white"><strong>5. التنفيذ الفني:</strong> معالجة المعاملة وفق الضوابط الفنية للخدمة.</div>
+                    <div class="p-2 border rounded bg-white"><strong>6. إصدار الوثيقة:</strong> إعداد الوثيقة وطباعتها بترميز QR المشفر.</div>
+                    <div class="p-2 border rounded bg-white col-span-2"><strong>7. الإنهاء والأرشفة:</strong> إغلاق الطلب وتثبيت الإيراد بالأرشيف القومي.</div>
+                </div>
+
+                <!-- Section 12 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-3 border-r-4 border-black pr-3">
+                    12. سلسلة انتقال المعاملة بين الموظفين (Workflow Pipeline)
+                </h2>
+
+                <div class="border border-gray-300 rounded-lg p-3 bg-gray-50 space-y-2 mb-4">
+                    <div class="flex items-center justify-between bg-white p-2 border rounded text-xs">
+                        <span class="font-bold text-[#17324D]">1. موظف الاستقبال</span>
+                        <span class="text-gray-500">← إنشاء المعاملة ومسح المستمسكات والوصل</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-white p-2 border rounded text-xs">
+                        <span class="font-bold text-[#17324D]">2. تدقيق المستمسكات</span>
+                        <span class="text-gray-500">← التأكد من جودة ووضوح الهويات والمرفقات</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-white p-2 border rounded text-xs">
+                        <span class="font-bold text-[#17324D]">3. موظف المالية</span>
+                        <span class="text-gray-500">← فحص بصمة الوصل آلياً ومطابقة مبلغ الخدمة</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-white p-2 border rounded text-xs">
+                        <span class="font-bold text-[#17324D]">4. الموظف الفني المختص</span>
+                        <span class="text-gray-500">← تنفيذ الإجراء الفني للخدمة وإعداد الوثيقة</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-white p-2 border rounded text-xs">
+                        <span class="font-bold text-[#17324D]">5. مدير القسم / الدائرة</span>
+                        <span class="text-gray-500">← الاعتماد النهائي للخدمات الحساسة عند الحاجة</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-white p-2 border rounded text-xs">
+                        <span class="font-bold text-[#17324D]">6. موظف الإصدار</span>
+                        <span class="text-gray-500">← طباعة الوثيقة الرسمية بـ QR Code والتسليم</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-white p-2 border rounded text-xs">
+                        <span class="font-bold text-[#17324D]">7. الأرشيف والإدارة المركزية</span>
+                        <span class="text-gray-500">← الحفظ النهائي وتثبيت الإيراد المالي بالتقارير</span>
+                    </div>
+                </div>
+
+                <div class="box-note text-xs text-gray-700">
+                    <strong>ملاحظة مرونة المسار:</strong> لا تمر كافة الخدمات بهذا المسار السباعي بالضرورة؛ حيث يستطيع مدير النظام في الإدارة المركزية اختصار المسار للخدمات البسيطة لتكتمل بمرحلتين فقط تسريعاً للإنجاز.
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 8 من 16</span>
+            </div>
+        </div>
+
+        <!-- PAGE 9: SYSTEM WINDOWS - PART 1 -->
+        <div class="a4-page">
+            <div>
+                <div class="page-header">
+                    <span class="font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</span>
+                    <span>وصف شاشات ونوافذ النظام (الشاشات 1 - 5)</span>
+                </div>
+
+                <!-- Section 13 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-3 border-r-4 border-black pr-3">
+                    13. وصف شاشات ونوافذ النظام الـ 11 الرئيسية (الجزء الأول)
+                </h2>
+
+                <div class="space-y-3 text-xs">
+                    <div class="border p-2.5 rounded bg-white">
+                        <h4 class="font-bold text-[#17324D] mb-1">النافذة 1: لوحة الموظف الرئيسية (Dashboard Window)</h4>
+                        <p class="text-gray-600 leading-relaxed text-[11px]">
+                            واجهة البداية لكل موظف حسب صلاحياته، تعرض صندوق المعاملات الجديدة، المعاملات المحالة، بانتظار التدقيق المالي، قيد التنفيذ، وجاهزة للإصدار، والمرفوضة، مع شريط بحث سريع وأداة الإشعارات اللحظية.
+                        </p>
+                    </div>
+
+                    <div class="border p-2.5 rounded bg-white">
+                        <h4 class="font-bold text-[#17324D] mb-1">النافذة 2: نافذة اختيار نوع المعاملة (Service Selection Window)</h4>
+                        <p class="text-gray-600 leading-relaxed text-[11px]">
+                            تتيح اختيار المحافظة، الدائرة، والقسم، وتحديد الخدمة المطلوبة ليظهر تلقائياً وصف الخدمة، سعر الرسوم، المدة الزمنية المتوقعة للإنجاز، وقائمة المستمسكات والوثائق المطلوبة.
+                        </p>
+                    </div>
+
+                    <div class="border p-2.5 rounded bg-white">
+                        <h4 class="font-bold text-[#17324D] mb-1">النافذة 3: نافذة إدخال بيانات المواطن (Citizen Information Window)</h4>
+                        <p class="text-gray-600 leading-relaxed text-[11px]">
+                            تتضمن حقول الاسم الرباعي واللقب، تاريخ الميلاد، الرقم الوطني، رقم البطاقة الوطنية، رقم الهاتف، العنوان الدقيق (محافظة، قضاء، ناحية)، وملاحظات موظف الاستقبال مع منع التكرار.
+                        </p>
+                    </div>
+
+                    <div class="border p-2.5 rounded bg-white">
+                        <h4 class="font-bold text-[#17324D] mb-1">النافذة 4: نافذة إدارة المستمسكات والرفع (Document Upload Window)</h4>
+                        <p class="text-gray-600 leading-relaxed text-[11px]">
+                            قائمة ديناميكية بالمستندات المطلوبة، تحتوي لكل مستند زر تشغيل الماسح الضوئي المباشر، المعاينة، تدوير الصورة، الاستبدال، والحذف قبل التأكيد، مع عرض حالة المستند (تم الرفع، غير واضح، منتهي).
+                        </p>
+                    </div>
+
+                    <div class="border p-2.5 rounded bg-white">
+                        <h4 class="font-bold text-[#17324D] mb-1">النافذة 5: نافذة رفع وصل دفع الجباية (Receipt Upload Window)</h4>
+                        <p class="text-gray-600 leading-relaxed text-[11px]">
+                            شاشة متخصصة تظهر سعر الخدمة المعتمد، زر مسح الوصل، استخراج رقم الوصل والمبلغ والتاريخ آلياً بـ OCR، معالجة البصمة الرقمية فورياً، وإظهار نتيجة فحص التكرار ومطابقة المبلغ تلقائياً.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 9 من 16</span>
+            </div>
+        </div>
+
+        <!-- PAGE 10: SYSTEM WINDOWS - PART 2 -->
+        <div class="a4-page">
+            <div>
+                <div class="page-header">
+                    <span class="font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</span>
+                    <span>وصف شاشات ونوافذ النظام (الشاشات 6 - 11)</span>
+                </div>
+
+                <div class="space-y-3 text-xs">
+                    <div class="border p-2.5 rounded bg-white">
+                        <h4 class="font-bold text-[#17324D] mb-1">النافذة 6: نافذة مراجعة المعاملة قبل التأكيد (Review & Confirm Window)</h4>
+                        <p class="text-gray-600 leading-relaxed text-[11px]">
+                            تعرض ملخصاً شاملاً لبيانات المواطن والخدمة المختارة والرسوم والمستمسكات المرفوعة وصورة الوصل قبل إرسال الطلب نهائياً، مع إمكانية طباعة ورقة مراجعة للمواطن برقم تتبع فريد.
+                        </p>
+                    </div>
+
+                    <div class="border p-2.5 rounded bg-white">
+                        <h4 class="font-bold text-[#17324D] mb-1">النافذة 7: نافذة تدقيق المستمسكات (Document Audit Window)</h4>
+                        <p class="text-gray-600 leading-relaxed text-[11px]">
+                            مخصصة لموظف التدقيق المعني بمراجعة الوثائق المرفوعة بجودة عالية، وتحديد حالة كل وثيقة (مقبولة، غير واضحة، منتهية)، أو إرسال طلب استكمال نواقص لموظف الاستقبال.
+                        </p>
+                    </div>
+
+                    <div class="border p-2.5 rounded bg-white">
+                        <h4 class="font-bold text-[#17324D] mb-1">النافذة 8: نافذة التدقيق المالي (Financial Audit Window)</h4>
+                        <p class="text-gray-600 leading-relaxed text-[11px]">
+                            تعرض صورة الوصل الأصلية والمحسنة، البيانات المستخرجة بـ OCR، البصمة الرقمية للوصل، درجة مطابقة المبلغ، ونتائج التكرار، مع أزرار القرار المالي (اعتماد، رفض، طلب وصل بديل).
+                        </p>
+                    </div>
+
+                    <div class="border p-2.5 rounded bg-white">
+                        <h4 class="font-bold text-[#17324D] mb-1">النافذة 9: نافذة تنفيذ المعاملة الفنية (Technical Execution Window)</h4>
+                        <p class="text-gray-600 leading-relaxed text-[11px]">
+                            بيئة عمل الموظف الفني لإجراء الخدمة، إضافة الملاحظات الرسمية، رفع تقارير الكشف الميداني عند الحاجة، وتجهيز مسودة الوثيقة للصدور.
+                        </p>
+                    </div>
+
+                    <div class="border p-2.5 rounded bg-white">
+                        <h4 class="font-bold text-[#17324D] mb-1">النافذة 10: نافذة إصدار الوثيقة الرسمية (Document Issuance Window)</h4>
+                        <p class="text-gray-600 leading-relaxed text-[11px]">
+                            توليد الوثيقة المعتمدة من القالب الرسمي، إضافة رقم الوثيقة الموحد، تاريخ الصدور، وتوليد رمز QR المشفر للتحقق، مع خيارات الطباعة المباشرة والتصدير.
+                        </p>
+                    </div>
+
+                    <div class="border p-2.5 rounded bg-white">
+                        <h4 class="font-bold text-[#17324D] mb-1">النافذة 11: نافذة الأرشيف المركزي والبحث (Central Archive Window)</h4>
+                        <p class="text-gray-600 leading-relaxed text-[11px]">
+                            محرك بحث متطور يتيح الوصول لجميع المعاملات المؤرشفة برقم المعاملة، اسم المواطن، الرقم الوطني، رقم الوصل، أو تاريخ الصدور مع عرض الملف الإلكتروني الكامل.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 10 من 16</span>
+            </div>
+        </div>
+
+        <!-- PAGE 11: RECEIPT PROTECTION & FINGERPRINTING -->
+        <div class="a4-page">
+            <div>
+                <div class="page-header">
+                    <span class="font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</span>
+                    <span>حماية وصولات الجباية والبصمة الرقمية</span>
+                </div>
+
+                <!-- Section 14 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    14. نظام حماية وصولات دفع الجباية (الفحص والرفض التلقائي للتكرار)
+                </h2>
+                <p class="text-xs text-gray-700 leading-relaxed mb-3 text-justify">
+                    يقوم النظام **بفحص وصولات الدفع آلياً وتلقائياً** فور مسحها ضوئياً بالماسح الضوئي، حيث يعتمد تقنية **«البصمة الرقمية والبصرية للوصل»**. يفحص النظام بيانات وصورة الوصل تلقائياً ويرفضه آلياً ويمنع استخدامه مرتين في أكثر من معاملة، حتى لو تم تغيير اسم صورة الوصل، أو إعادة مسحه بماسح آخر، أو قص حوافه، أو تحويله إلى صيغة PDF.
+                </p>
+
+                <!-- 12 Steps Box -->
+                <div class="border border-gray-200 rounded-xl p-3 bg-white mb-3">
+                    <h3 class="font-bold text-xs text-[#17324D] mb-2 text-center border-b pb-1">مراحل الفحص الآلي والرفض التلقائي للوصل المكرر</h3>
+                    <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-[10.5px] text-gray-700">
+                        <div><strong>1. مسح الوصل:</strong> حفظ النسخة الأصلية عبر الماسح الضوئي.</div>
+                        <div><strong>2. تحسين الصورة:</strong> تصحيح الإضاءة والميلان آلياً.</div>
+                        <div><strong>3. القراءة الآلية OCR:</strong> استخراج الرقم والمبلغ والتاريخ تلقائياً.</div>
+                        <div><strong>4. توحيد البيانات:</strong> توحيد صيغ الأرقام والتواريخ.</div>
+                        <div><strong>5. مطابقة السعر:</strong> مقارنة المبلغ بسعر الخدمة المعتمد آلياً.</div>
+                        <div><strong>6. بصمة البيانات:</strong> توليد Hash فريد برقم الوصل والمبلغ.</div>
+                        <div><strong>7. بصمة الملف:</strong> كشف الصورة المطابقة تماماً.</div>
+                        <div><strong>8. البصمة البصرية:</strong> كشف الصور المتشابهة بصرياً.</div>
+                        <div><strong>9. البحث التلقائي بالقاعدة:</strong> مطابقة البصمات بالوصولات السابقة.</div>
+                        <div><strong>10. الرفض التلقائي للتكرار:</strong> رفض آلي فوري للوصل إذا ثبت تكراره.</div>
+                        <div><strong>11. حجز الوصل المعتمد:</strong> تسجيله كـ "مستخدم ومطابق".</div>
+                        <div><strong>12. الاعتماد المالي والتثبيت:</strong> تثبيت الإيراد المالي بالتقارير.</div>
+                    </div>
+                </div>
+
+                <div class="bg-[#F8F6F0] border-2 border-black/40 rounded-lg p-3 mb-3">
+                    <h4 class="font-bold text-xs text-[#17324D] mb-1 text-center">المعادلة البرمجية المعتمدة للبصمة الرقمية (Data Hash)</h4>
+                    <p class="font-mono text-[10.5px] text-center bg-white p-1.5 rounded border border-gray-300 text-[#17324D]">
+                        SHA-256 ( جهة الإصدار + رقم الوصل + تاريخ الوصل + المبلغ + رقم الصندوق )
+                    </p>
+                </div>
+
+                <div class="box-note text-xs text-gray-700">
+                    <strong>تنبيه ضابط للرفض الآلي:</strong> يتم الرفض التلقائي الفوري والمباشر عن طريق النظام عند تطابق البصمة الرقمية للوصل أو تكراره في القاعدة، بينما تحال الحالات غير الواضحة خطياً أو ضوئياً إلى المراجعة البشرية لتدقيقها.
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 11 من 16</span>
+            </div>
+        </div>
+
+        <!-- PAGE 12: ARCHIVING & DOCUMENT ISSUANCE -->
+        <div class="a4-page">
+            <div>
+                <div class="page-header">
+                    <span class="font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</span>
+                    <span>الأرشفة الرقمية وإصدار الوثائق الرسمية</span>
+                </div>
+
+                <!-- Section 15 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-3 border-r-4 border-black pr-3">
+                    15. نظام الأرشفة الإلكترونية التلقائية (Automatic Digital Archiving)
+                </h2>
+                <p class="text-xs text-gray-700 leading-relaxed mb-3 text-justify">
+                    **يؤرشف النظام المعاملات والملفات تلقائياً** وبشكل فوري بمجرد إصدار الوثيقة الرسمية واستكمال خطوات العمل. يولد النظام ملفاً إلكترونياً كاملاً ومحمي التشفير لكل معاملة، ويحظر تعديل وثائقه الأصلية بعد الاعتماد والأرشفة التلقائية. يحفظ الملف استمارة البيانات، المرفقات، صورة الوصل الأصلي والبصمة، الملاحظات الإدارية، وسجل الانتقال الزمني الكامل بين الموظفين.
+                </p>
+
+                <div class="bg-gray-50 border p-3 rounded-lg text-xs space-y-1.5 mb-4">
+                    <h4 class="font-bold text-[#17324D]">ضوابط وأحكام الأرشفة الإلكترونية التلقائية:</h4>
+                    <p class="text-[11px] text-gray-600">• الأرشفة التلقائية الفورية لكافة وثائق المعاملة فور إغلاقها وإصدار الوثيقة.</p>
+                    <p class="text-[11px] text-gray-600">• تشفير الملفات والمرفقات المعالجة تلقائياً باستخدام معيار تشفير البيانات AES-256.</p>
+                    <p class="text-[11px] text-gray-600">• تسجيل حركة أي مشاهدة أو استعلام أو تنزيل لأي ملف داخل النظام بالسجل.</p>
+                    <p class="text-[11px] text-gray-600">• تقييد الوصول للأرشيف حسب صلاحيات الدائرة ومنع التداخل بين دوائر المحافظة.</p>
+                    <p class="text-[11px] text-gray-600">• حظر الحذف النهائي لأي ملف مؤرشف إلا بطلب كتابي رسمي وصلاحية سيادية خاصة.</p>
+                </div>
+
+                <!-- Section 16 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-3 border-r-4 border-black pr-3">
+                    16. إصدار الوثائق الرسمية وآلية التحقق بـ QR Code
+                </h2>
+                <p class="text-xs text-gray-700 leading-relaxed mb-3 text-justify">
+                    يصدر النظام الوثائق الرسمية الختامية (إجازات، شهادات، كتاب تأييد، عدم ممانعة) من قوالب رقمية موحدة تعتمدها المحافظة، مزودة بترميز مشفر فريد (QR Code) لمنع التزوير.
+                </p>
+
+                <div class="border border-gray-200 rounded-lg p-3 bg-white mb-3">
+                    <h4 class="font-bold text-xs text-[#17324D] mb-2 border-b pb-1">المعلومات التي يعرضها الـ QR Code عند المسح بالهاتف الذكي:</h4>
+                    <div class="grid grid-cols-2 gap-2 text-[11px] text-gray-700">
+                        <div>• حالة الوثيقة (سارية المفعول / ملغاة).</div>
+                        <div>• رقم الوثيقة وتاريخ الصدور المعتمد.</div>
+                        <div>• اسم الجهة والدائرة المصدرة.</div>
+                        <div>• نوع الخدمة الصادرة بدون بيانات شخصية حساسة.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 12 من 16</span>
+            </div>
+        </div>
+
+        <!-- PAGE 13: REVENUE MANAGEMENT & DASHBOARD -->
+        <div class="a4-page">
+            <div>
+                <div class="page-header">
+                    <span class="font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</span>
+                    <span>إدارة الإيرادات ولوحة الرقابة المركزية</span>
+                </div>
+
+                <!-- Section 17 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    17. إدارة الإيرادات والتقارير المالية وتوزيع النفقات
+                </h2>
+                <p class="text-xs text-gray-700 leading-relaxed mb-3 text-justify">
+                    تُسجل الإيرادات الحكومية في قواعد البيانات فور اعتماد الوصل المالي من موظف المالية. يتيح النظام احتساب النسب المعتمدة افتراضياً في الموازنة وإصدار التقارير بدون إجراء تحويلات بنكية داخلية:
+                </p>
+
+                <!-- Distribution Table -->
+                <table class="w-full table-official mb-4 rounded-lg overflow-hidden border">
+                    <thead>
+                        <tr>
+                            <th>البند / الحساب الحكومي</th>
+                            <th>النسبة الافتراضية</th>
+                            <th>الهدف وغرض التخصيص</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold">حساب المشاريع التنموية</td>
+                            <td class="font-bold text-[#17324D]">50%</td>
+                            <td>تمويل مشاريع البنى التحتية والتطوير بالمحافظة.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">حساب النفقات التشغيلية</td>
+                            <td class="font-bold text-[#17324D]">45%</td>
+                            <td>سداد مستلزمات التشغيل، الخوادم، والأجهزة.</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">حساب حوافز الكادر</td>
+                            <td class="font-bold text-[#17324D]">5%</td>
+                            <td>دعم العاملين بالدوائر وفق الضوابط القانونية.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Section 18 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    18. نموذج لوحة الإدارة المركزية والرقابة اللحظية
+                </h2>
+
+                <div class="border border-gray-300 rounded-xl p-3 bg-gray-50 mb-3">
+                    <div class="flex justify-between items-center mb-2 border-b pb-1">
+                        <span class="font-bold text-xs text-[#17324D]">مراقبة أداء وإيرادات دوائر المحافظة (عينات محاكاة)</span>
+                        <span class="text-[9px] bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded">مباشر</span>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-2 mb-3 text-center">
+                        <div class="bg-white p-1.5 rounded border">
+                            <span class="text-[8.5px] text-gray-400 block">إجمالي المعاملات</span>
+                            <span class="font-bold text-xs text-[#17324D]">12,450</span>
+                        </div>
+                        <div class="bg-white p-1.5 rounded border">
+                            <span class="text-[8.5px] text-gray-400 block">الإيرادات المحصلة</span>
+                            <span class="font-bold text-xs text-emerald-700">342M د.ع</span>
+                        </div>
+                        <div class="bg-white p-1.5 rounded border">
+                            <span class="text-[8.5px] text-gray-400 block">نسبة الإنجاز</span>
+                            <span class="font-bold text-xs text-amber-600">94%</span>
+                        </div>
+                        <div class="bg-white p-1.5 rounded border">
+                            <span class="text-[8.5px] text-gray-400 block">وصولات مرفوضة</span>
+                            <span class="font-bold text-xs text-red-600">12</span>
+                        </div>
+                    </div>
+
+                    <table class="w-full text-right text-[9.5px] bg-white rounded border">
+                        <thead class="bg-gray-100 border-b">
+                            <tr>
+                                <th class="p-1.5">الدائرة</th>
+                                <th class="p-1.5">المعاملات</th>
+                                <th class="p-1.5">الإيراد اليومي</th>
+                                <th class="p-1.5">الحالة التشغيلية</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b">
+                                <td class="p-1.5 font-bold">دائرة العقار والتسجيل</td>
+                                <td class="p-1.5">342</td>
+                                <td class="p-1.5">3,420,000 د.ع</td>
+                                <td class="p-1.5 text-emerald-600 font-bold">مستقر</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-1.5 font-bold">مديرية الأحوال المدنية</td>
+                                <td class="p-1.5">512</td>
+                                <td class="p-1.5">5,120,000 د.ع</td>
+                                <td class="p-1.5 text-emerald-600 font-bold">مستقر</td>
+                            </tr>
+                            <tr>
+                                <td class="p-1.5 font-bold">دائرة ضريبة المحافظة</td>
+                                <td class="p-1.5">120</td>
+                                <td class="p-1.5">1,800,000 د.ع</td>
+                                <td class="p-1.5 text-amber-600 font-bold">تأخير بسيط</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 13 من 16</span>
+            </div>
+        </div>
+
+        <!-- PAGE 14: REPORTS, NOTIFICATIONS & AUDIT TRAIL -->
+        <div class="a4-page">
+            <div>
+                <div class="page-header">
+                    <span class="font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</span>
+                    <span>التقارير والإشعارات والأمن وسجل الحركات</span>
+                </div>
+
+                <!-- Section 19 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    19. نظام التقارير التجميعية والتصدير (Reports System)
+                </h2>
+                <p class="text-xs text-gray-700 leading-relaxed mb-3 text-justify">
+                    يوفر النظام محرك تقارير متقدم يتيح استخراج تقارير المعاملات والإيرادات اليومية والشهرية، وتقارير الوصولات المعتمدة والمرفوضة والمكررة، وتقارير الوثائق الصادرة، وسجل الحركات وتصديرها بصيغ PDF و Excel وتجهيزها للطباعة المباشرة.
+                </p>
+
+                <!-- Section 20 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    20. محرك الإشعارات والتنبيهات (Notification Engine)
+                </h2>
+                <p class="text-xs text-gray-700 leading-relaxed mb-3 text-justify">
+                    يتضمن النظام إشعارات داخلية فورية للموظفين بالمعاملات المحالة الجديدة، مع إمكانية توجيه رسائل نصية قصيرة (SMS) للمواطنين تنبههم برقم المعاملة، أو حالة الاعتماد المالي، أو استكمال النواقص، أو جاهزية الوثيقة للاستلام.
+                </p>
+
+                <!-- Section 21 & 22 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    21 & 22. الأمن والحماية وسجل العمليات غير القابل للتعديل (Audit Trail)
+                </h2>
+
+                <div class="grid grid-cols-2 gap-2.5 text-xs mb-3">
+                    <div class="p-2.5 bg-gray-50 border rounded">
+                        <strong class="text-[#17324D] block mb-1">تشفير البيانات والاتصال</strong>
+                        تشفير الاتصالات بمعايير SSL/TLS وتشفير المستندات المحفوظة بمعيار AES-256.
+                    </div>
+                    <div class="p-2.5 bg-gray-50 border rounded">
+                        <strong class="text-[#17324D] block mb-1">سجل حركات غير قابل للتعديل</strong>
+                        تسجيل اسم الموظف، وقت الحركة، رقم IP، والبيانات قبل وبعد الإجراء.
+                    </div>
+                    <div class="p-2.5 bg-gray-50 border rounded">
+                        <strong class="text-[#17324D] block mb-1">المصادقة والتحقق الثنائي</strong>
+                        تطبيق تسجيل الدخول المشروط بكلمة المرور ورمز تحقق إضافي للحسابات الحساسة.
+                    </div>
+                    <div class="p-2.5 bg-gray-50 border rounded">
+                        <strong class="text-[#17324D] block mb-1">العلامة المائية الرقمية</strong>
+                        طباعة علامة مائية باسم الموظف والتاريخ على أي وثيقة يُجرى استعراضها.
+                    </div>
+                </div>
+
+                <div class="box-note text-xs text-gray-700">
+                    <strong>شروط سجل العمليات:</strong> يسجل الـ Audit Trail تلقائياً اسم المستخدم، الدائرة، نوع الإجراء، رقم المعاملة، التاريخ والوقت بالثواني، عنوان IP الخاص بالجهاز، والسبب المكتوب للرفض أو التعديل، ولا يمتلك أي مستخدم صلاحية تعديل السجل.
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 14 من 16</span>
+            </div>
+        </div>
+
+        <!-- PAGE 15: BACKUPS, INFRASTRUCTURE & TRANSACTION STATES -->
+        <div class="a4-page">
+            <div>
+                <div class="page-header">
+                    <span class="font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</span>
+                    <span>النسخ الاحتياطي والأجهزة وحالات المعاملة</span>
+                </div>
+
+                <!-- Section 23 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    23. النسخ الاحتياطي واستمرارية العمل (Backup & Disaster Recovery)
+                </h2>
+                <p class="text-xs text-gray-700 leading-relaxed mb-3 text-justify">
+                    يعتمد النظام سياسة النسخ الاحتياطي اليومي التلقائي لقواعد البيانات، والنسخ الأسبوعي الكامل لكافة الملفات والمرفقات وتشفيرها وتخزينها في وحدات تخزين منفصلة خارج الخادم الرئيسي لضمان استعادة البيانات فوراً عند الطوارئ.
+                </p>
+
+                <!-- Section 24 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    24. البنية التحتية والأجهزة المطلوبة بالدوائر
+                </h2>
+                <div class="grid grid-cols-3 gap-2 text-[11px] text-gray-700 mb-3">
+                    <div class="p-2 border rounded bg-white"><strong>• أجهزة الحاسوب:</strong> معالجات حديثة وذاكرة RAM لا تقل عن 8GB.</div>
+                    <div class="p-2 border rounded bg-white"><strong>• أجهزة الماسح الضوئي:</strong> ماسح ضوئي سريع يدعم المسح المزدوج للوثائق.</div>
+                    <div class="p-2 border rounded bg-white"><strong>• الطابعات والشبكة:</strong> طابعات ليزرية وشبكة اتصال داخلية آمنة.</div>
+                </div>
+
+                <!-- Section 25 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    25. حالات المعاملة وسير الحركة داخل النظام (Transaction States)
+                </h2>
+
+                <div class="border border-gray-200 rounded-lg p-3 bg-gray-50 mb-3">
+                    <div class="flex flex-wrap gap-1.5 text-[10px] justify-center font-semibold text-[#17324D]">
+                        <span class="bg-white px-2 py-1 border rounded">مسودة</span> ←
+                        <span class="bg-white px-2 py-1 border rounded">تم التسجيل</span> ←
+                        <span class="bg-white px-2 py-1 border rounded">قيد تدقيق المستمسكات</span> ←
+                        <span class="bg-white px-2 py-1 border rounded">بانتظار المالية</span> ←
+                        <span class="bg-white px-2 py-1 border rounded">الوصل قيد التدقيق</span> ←
+                        <span class="bg-emerald-100 text-emerald-800 px-2 py-1 border rounded font-bold">الدفع معتمد</span> ←
+                        <span class="bg-white px-2 py-1 border rounded">قيد تنفيذ الخدمة</span> ←
+                        <span class="bg-white px-2 py-1 border rounded">جاهزة للإصدار</span> ←
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 border rounded font-bold">تم إصدار الوثيقة</span> ←
+                        <span class="bg-[#17324D] text-white px-2 py-1 rounded">مكتملة ومؤرشفة</span>
+                    </div>
+                    <p class="text-[9.5px] text-gray-500 text-center mt-2">
+                        * المسارات الاستثنائية: (تحتاج استكمالاً - الوصل مرفوض - مرفوضة - ملغاة)
+                    </p>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 15 من 16</span>
+            </div>
+        </div>
+
+        <!-- PAGE 16: FUTURE ROADMAP, LIFECYCLE & CONCLUSION -->
+        <div class="a4-page">
+            <div>
+                <div class="page-header">
+                    <span class="font-bold text-[#17324D]">تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد</span>
+                    <span>التطوير المستقبلي والخاتمة والتوصيات</span>
+                </div>
+
+                <!-- Section 26 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    26. التطوير المستقبلي والربط الحكومي الشامل (Phase 2 Roadmap)
+                </h2>
+                <p class="text-xs text-gray-700 leading-relaxed mb-3 text-justify">
+                    تم تصميم القواعد والخدمات البرمجية لتكون جاهزة للتوسع في المرحلة الثانية دون إعادة بناء النظام؛ حيث ستشمل إطلاق **«بوابة المواطن الإلكترونية»**، التقديم والرفع من المنزل، الربط مع منصات الدفع الإلكتروني الحكومية، والربط مع نظام البطاقة الوطنية الموحدة.
+                </p>
+
+                <!-- Section 27 & 28 -->
+                <h2 class="heading-kufi text-base font-bold text-[#17324D] mb-2 border-r-4 border-black pr-3">
+                    27 & 28. دورة المعاملة الكاملة والنتائج المتوقعة
+                </h2>
+                <div class="grid grid-cols-2 gap-3 text-xs mb-4">
+                    <div class="p-2.5 bg-emerald-50/60 border border-emerald-200 rounded">
+                        <strong class="text-emerald-900 block mb-1">النتائج التشغيلية والمالية المتوقعة:</strong>
+                        <ul class="text-[11px] space-y-1 text-gray-700">
+                            <li>• القضاء التام على إعادة استخدام وصولات الدفع والتلاعب بالمال العام.</li>
+                            <li>• تقليل زمن معالجة المعاملات من أيام متعددة إلى دقائق معدودة.</li>
+                            <li>• بناء أرشيف إلكتروني قومي موحد وغير قابل للتلف.</li>
+                        </ul>
+                    </div>
+                    <div class="p-2.5 bg-blue-50/60 border border-blue-200 rounded">
+                        <strong class="text-blue-900 block mb-1">الرقابة والشفافية القيادية:</strong>
+                        <ul class="text-[11px] space-y-1 text-gray-700">
+                            <li>• إتاحة رؤية لحظية كاملة للإيرادات ونسب الإنجاز لمتخذي القرار.</li>
+                            <li>• توحيد النماذج الصادرة وتأمينها بالكامل عبر الـ QR Code.</li>
+                            <li>• تحديد المسؤولية الإدارية والمالية بدقة لكل حركة بالنظام.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Section 29: Final Conclusion (Luxury Light Sky Blue Background for Printing) -->
+                <div class="border-2 border-[#0284c7] bg-[#e0f2fe] text-gray-900 rounded-xl p-5 text-center space-y-2 mt-4 shadow-sm">
+                    <h3 class="heading-kufi text-base font-bold text-[#0369a1] bg-white py-1 px-4 rounded-lg border border-[#38bdf8] inline-block shadow-sm">29. الخاتمة والتوصيات التنفيذية</h3>
+                    <p class="text-xs leading-relaxed text-gray-800 font-medium max-w-lg mx-auto pt-1">
+                        يُعدّ هذا التطبيق الركيزة الاستراتيجية لبناء منظومة رقمية حكومية آمنة ورصينة؛ تُسهم في صون المال العام وتعظيم الإيرادات المحلية، وتُحقّق أعلى درجات الكفاءة والانسيابية لتوفير الوقت والجهد على المواطن والموظف، فضلاً عن تمكين القيادة الإدارية بآليات رقابية لحظية ودقيقة تُساند اتخاذ القرار الرشيد.
+                    </p>
+                    <div class="pt-2 border-t border-[#bae6fd] text-xs text-[#0369a1] font-bold">
+                        شكراً لحسن الاطلاع والاهتمام — تطبيق إدارة تعظيم الموارد المالية المحلية لمحافظة بغداد
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-footer">
+                <span>وثيقة تعريفية أولية شاملة – جميع الحقوق محفوظة للجهة المالكة للمشروع</span>
+                <span class="font-bold">الصفحة 16 من 16</span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
